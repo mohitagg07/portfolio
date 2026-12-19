@@ -8,7 +8,7 @@ const month = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric"
 
 // Leave the channel metadata intact and omit trailing hashtags in the portfolio.
 function displayTitle(title: string) {
-  const label = title.replace(/(?:\s+#[^\s#]+)+\s*$/u, "").trim() || title.trim();
+  const label = title.replace(/(?<![\p{L}\p{N}])#\S*(?:\s+#\S*)*\s*$/u, "").trim() || title.trim();
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
