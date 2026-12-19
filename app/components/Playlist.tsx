@@ -6,13 +6,19 @@ import type { Video } from "../utils/youtube";
 
 const month = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
 
+// Leave the channel metadata intact and omit trailing hashtags in the portfolio.
+function displayTitle(title: string) {
+  const label = title.replace(/(?:\s+#[^\s#]+)+\s*$/u, "").trim() || title.trim();
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
 export default function Playlist({ videos }: { videos: Video[] }) {
   const [selected, setSelected] = useState(0);
   const current = videos[selected] ?? videos[0];
   return (
     <div className="playlist">
       <a className="watch" href={current.url} target="_blank" rel="noopener noreferrer"
-        aria-label={`Watch ${current.title} on YouTube`}>
+        aria-label={`Watch ${displayTitle(current.title)} on YouTube`}>
         {/* YouTube provides fixed-size thumbnails. Do not proxy them through the app. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img key={current.videoId} alt="" loading="lazy" decoding="async" width="480" height="360"
@@ -33,7 +39,7 @@ export default function Playlist({ videos }: { videos: Video[] }) {
                   {Number.isFinite(Date.parse(video.publishedAt)) && month.format(new Date(video.publishedAt))}
                   {video.viewCount >= 1000 && ` · ${video.viewCount.toLocaleString("en-IN")} views`}
                 </small>
-                {video.title}
+                {displayTitle(video.title)}
               </span>
               <Play size={16} aria-hidden="true" />
             </button>

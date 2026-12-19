@@ -129,7 +129,7 @@
   .hero::before { background-size: auto 64%; background-position: 70% bottom; }
   .hero-links .button { min-height: 3rem; padding-inline: 1.1rem; gap: .75rem; }
   .portrait { width: min(72vw, 19.4rem); }
-  .portrait img { aspect-ratio: 1.12; object-position: 50% 9%; }
+  .portrait img { aspect-ratio: 1.12; object-position: center top; }
   .portrait figcaption { padding-block: .62rem; }
 }
 @media (max-width: 380px) {
