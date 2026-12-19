@@ -1,33 +1,26 @@
-import BackgroundCanvas from "./components/BackgroundCanvas";
 import Header from "./components/Header";
 import HeroScene from "./components/HeroScene";
 import Projects from "./components/Projects";
 import Story from "./components/Story";
-import dynamic from "next/dynamic";
+import YouTube from "./components/YouTube";
 import ContactSection from "./components/ContactSection";
 import Footer from "./components/Footer";
 
-const YouTube = dynamic(() => import("./components/YouTube"), {
-  loading: () => (
-    <div className="video-scroll-stage" aria-hidden="true">
-      <div className="video-scroll-sticky" />
-    </div>
-  ),
-});
+export const revalidate = 3600;
 
-export default function Home(): React.JSX.Element {
+export default function Home() {
   return (
     <>
+      <a className="skip" href="#work">Skip to projects</a>
       <Header />
-      <main className="portfolio-theme relative min-h-screen overflow-x-clip bg-[var(--bg)] text-[var(--fg)] selection:bg-[var(--accent)] selection:text-[#102b23]">
-        <BackgroundCanvas />
+      <main>
         <HeroScene />
-        <Story />
         <Projects />
+        <Story />
         <YouTube />
         <ContactSection />
-        <Footer />
       </main>
+      <Footer />
     </>
   );
 }

@@ -6,7 +6,9 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [75, 85, 90, 100],
+    deviceSizes: [360, 480, 640, 750, 828, 960, 1080, 1200, 1440],
+    imageSizes: [128, 192, 256, 320],
+    qualities: [75, 85],
   },
 };
 

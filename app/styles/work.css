@@ -1,0 +1,67 @@
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(2.75rem, 5vw, 4.75rem) clamp(2rem, 4.25vw, 4rem);
+}
+.project-cover {
+  display: block;
+  position: relative;
+  aspect-ratio: 1.72;
+  background: #e8e7db;
+  overflow: hidden;
+  border-radius: .4rem;
+}
+.project-cover span { position: absolute; inset: 7% 6.5%; }
+.project-cover img { object-fit: contain; }
+.project:nth-child(2) .project-cover { background: #cbd8c8; }
+.project:nth-child(3) .project-cover { background: #dadee2; }
+.project:nth-child(4) .project-cover { background: #e9d2c2; }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .project-cover img { transition: transform .35s ease; }
+  .project-cover:hover img { transform: scale(1.045); }
+}
+
+.project .eyebrow { margin: 1.55rem 0 .5rem; color: #576654; }
+.project h3 { font-size: clamp(2rem, 3vw, 2.85rem); letter-spacing: -.045em; }
+.project h3 + p, .notes p, .pipeline > div {
+  color: var(--text);
+  line-height: 1.65;
+  margin-top: .8rem;
+  font-size: clamp(1rem, 1.18vw, 1.1rem);
+  text-wrap: pretty;
+}
+.stack { color: #485d50; margin: .85rem 0 .5rem; font-size: .92rem; font-weight: 500; }
+.project-links { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin-bottom: .55rem; }
+.project-links .text-link { gap: .35rem; }
+.notes, .pipeline { border-block: 1px solid var(--line); }
+.notes > summary, .pipeline > summary {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: .85rem;
+  list-style: none;
+  font-weight: 550;
+}
+.notes > summary::-webkit-details-marker, .pipeline > summary::-webkit-details-marker { display: none; }
+summary:hover { color: #8d4b1a; }
+details[open] > summary > svg { transform: rotate(45deg); }
+.notes[open] { padding-bottom: 1rem; }
+.notes > p { margin: 0; }
+.examples { margin-top: 1.2rem; }
+.examples summary { padding-block: .7rem; }
+.examples p { margin: 0 0 .7rem; }
+.pipeline { margin-top: clamp(2.75rem, 5vw, 4.75rem); }
+.pipeline > summary { padding-block: 1.55rem; gap: 1rem 2rem; }
+.pipeline > summary span:nth-child(2) { flex: 1; font: 440 clamp(1.55rem, 2.7vw, 2.25rem)/1.16 var(--display); letter-spacing: -.035em; }
+.pipeline > div { margin: 0 0 1.75rem; max-width: 70ch; }
+.pipeline ol { padding-left: 1.4em; }
+.pipeline li { margin-top: .7rem; }
+
+@media (max-width: 760px) {
+  .project-grid { grid-template-columns: 1fr; }
+  .project .eyebrow { margin-top: 1.2rem; }
+  .pipeline > summary { display: grid; grid-template-columns: 1fr auto; gap: .5rem; }
+  .pipeline > summary svg { grid-column: 2; grid-row: 1 / 3; }
+}

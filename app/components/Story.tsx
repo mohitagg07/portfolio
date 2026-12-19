@@ -1,144 +1,29 @@
-"use client";
-
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
-import { useInView } from "./useInView";
-
-const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+import Soundtrack from "./Soundtrack";
 
 export default function Story() {
-  const [sectionRef, sectionSeen] = useInView<HTMLElement>(0.08);
-  const reduceMotion = useReducedMotion();
-
-  const reveal = (delay = 0) => ({
-    initial: reduceMotion ? false : { opacity: 0, y: 16 },
-    animate: reduceMotion || sectionSeen ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 },
-    transition: reduceMotion ? { duration: 0 } : { duration: 0.62, delay, ease: EASE },
-  });
-
-  const inViewReveal = {
-    initial: reduceMotion ? false : { opacity: 0, y: 20 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.14 },
-    transition: reduceMotion ? { duration: 0 } : { duration: 0.68, ease: EASE },
-  };
-
   return (
-    <section
-      ref={sectionRef}
-      id="about"
-      aria-labelledby="about-title"
-      className="about-fieldnotes relative isolate scroll-mt-24"
-    >
-      <div className="about-fieldnotes__inner mx-auto w-full">
-        <header className="about-fieldnotes__masthead">
-          <div className="about-fieldnotes__masthead-title">
-            <span>About Me</span>
-            <i aria-hidden="true" />
-          </div>
-          <p>01 / JAMMU, INDIA</p>
-        </header>
-
-        <div className="about-fieldnotes__intro">
-          <motion.div className="about-fieldnotes__copy" {...reveal(0.14)}>
-            <p className="about-fieldnotes__eyebrow">
-              SOFTWARE ENGINEER <span aria-hidden="true">·</span> AI &amp; AUTOMATION
-            </p>
-
-            <h2 id="about-title" className="about-fieldnotes__title">
-              <span className="about-fieldnotes__title-first">I like figuring</span>
-              <span className="about-fieldnotes__title-second">things out.</span>
-              <em>And making them work.</em>
-            </h2>
-
-            <div className="about-fieldnotes__bio">
-              <p>
-                I studied Computer Science (AI &amp; Machine Learning) at <strong>VIT Chennai</strong>.
-                Most of my work starts with something that isn’t working as well as it should: a
-                manual process, scattered information, or a complex workflow. I look for where
-                software, automation or AI can turn that friction into something useful.
-              </p>
-              <p>
-                I build, test, notice what breaks, and keep improving until the solution feels
-                clear to use.
-              </p>
-            </div>
-
-            <div className="about-fieldnotes__focus" aria-label="Areas I work across">
-              <span>AI-POWERED PRODUCTS</span>
-              <span>WORKFLOW AUTOMATION</span>
-              <span>FULL-STACK SYSTEMS</span>
-            </div>
-          </motion.div>
+    <section id="about" className="about section" aria-labelledby="about-heading">
+      <div className="wrap about-inner">
+        <div className="bio">
+          <h2 id="about-heading">About <em>me</em></h2>
+          <p>
+            I’m Mohit, a software engineer from Jammu. I studied computer science with a focus on AI and machine learning at VIT Chennai.
+          </p>
+          <p>
+            At Relu Consultancy, I worked on lead routing and data collection. One of the trickiest parts was figuring out when two listings with different names and phone formats belonged to the same business.
+          </p>
+          <p>
+            Away from my desk, I like heading for the hills with friends. Sometimes I take a camera along.
+          </p>
+          <Soundtrack />
         </div>
-
-
-        <motion.section
-          className="about-fieldnotes__beyond"
-          aria-labelledby="about-beyond-title"
-          {...inViewReveal}
-        >
-          <div className="about-fieldnotes__beyond-copy">
-            <p className="about-fieldnotes__kicker">02 <span>/</span> BEYOND THE SCREEN</p>
-            <h3 id="about-beyond-title">Some things deserve to stay outside the workspace.</h3>
-            <p>
-              Time outdoors, a change of scene, and good people. That’s usually enough to come
-              back with a clearer head.
-            </p>
-          </div>
-
-          <div className="about-fieldnotes__memories">
-            <motion.figure
-              className="about-fieldnotes__memory"
-              data-about-interactive="memory-mountain"
-              initial={reduceMotion ? false : { opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true, amount: 0.22 }}
-              transition={reduceMotion ? { duration: 0 } : { duration: 0.64, delay: 0.04, ease: EASE }}
-            >
-              <span className="about-fieldnotes__memory-tape" aria-hidden="true" />
-              <div className="about-fieldnotes__memory-image">
-                <Image
-                  src="/about/mountain-memory.jpg"
-                  alt="Two people sitting in a grassy clearing, looking out toward the trees"
-                  fill
-                  sizes="(max-width: 760px) 44vw, (max-width: 1100px) 32vw, 420px"
-                  quality={75}
-                  className="about-fieldnotes__memory-photo about-fieldnotes__memory-photo--outdoors"
-                />
-              </div>
-              <figcaption>
-                <span>OFF THE CLOCK</span>
-                <strong>A little time outdoors.</strong>
-              </figcaption>
-            </motion.figure>
-
-            <motion.figure
-              className="about-fieldnotes__memory about-fieldnotes__memory--friends"
-              data-about-interactive="memory-friends"
-              initial={reduceMotion ? false : { opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true, amount: 0.22 }}
-              transition={reduceMotion ? { duration: 0 } : { duration: 0.64, delay: 0.14, ease: EASE }}
-            >
-              <span className="about-fieldnotes__memory-tape" aria-hidden="true" />
-              <div className="about-fieldnotes__memory-image">
-                <Image
-                  src="/about/friends-memory-240.webp"
-                  alt="Mohit sharing an outdoor moment with friends"
-                  fill
-                  sizes="(max-width: 760px) 44vw, (max-width: 1100px) 32vw, 420px"
-                  quality={75}
-                  className="about-fieldnotes__memory-photo about-fieldnotes__memory-photo--friends"
-                />
-              </div>
-              <figcaption>
-                <span>GOOD COMPANY</span>
-                <strong>Better with good people.</strong>
-              </figcaption>
-            </motion.figure>
-          </div>
-        </motion.section>
+        <div className="memories">
+          <Image src="/about/mountain-memory.jpg" alt="Two friends looking out over the hills"
+            width={1430} height={2284} sizes="(max-width: 760px) 47vw, (max-width: 1360px) 23vw, 310px" />
+          <Image src="/about/friends-memory.png" alt="Mohit with friends outdoors"
+            width={610} height={500} sizes="(max-width: 760px) 48vw, (max-width: 1360px) 24vw, 320px" />
+        </div>
       </div>
     </section>
   );
