@@ -8,7 +8,10 @@ export default async function YouTube() {
   return (
     <section id="youtube" className="section wrap" aria-labelledby="videos-heading">
       <div className="section-heading" id="video">
-        <h2 id="videos-heading">On <em>YouTube</em></h2>
+        <div>
+          <p className="eyebrow">03 / Off the clock</p>
+          <h2 id="videos-heading">On <em>YouTube</em></h2>
+        </div>
         <a className="text-link" href={channel.url} target="_blank" rel="noopener noreferrer">
           {channel.name} <ArrowUpRight size={17} aria-hidden="true" />
         </a>

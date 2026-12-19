@@ -1,29 +1,24 @@
-import Image from "next/image";
-import Soundtrack from "./Soundtrack";
+import PhotoStack from "./PhotoStack";
 
 export default function Story() {
   return (
     <section id="about" className="about section" aria-labelledby="about-heading">
       <div className="wrap about-inner">
         <div className="bio">
-          <h2 id="about-heading">About <em>me</em></h2>
+          <p className="eyebrow">02 / About me</p>
+          <h2 id="about-heading">Hi, I’m <em>Mohit.</em></h2>
           <p>
-            I’m Mohit, a software engineer from Jammu. I studied computer science with a focus on AI and machine learning at VIT Chennai.
+            I’m a software engineer from Jammu. I studied computer science at VIT Chennai, specialising in AI and machine learning.
           </p>
           <p>
-            At Relu Consultancy, I worked on lead routing and data collection. One of the trickiest parts was figuring out when two listings with different names and phone formats belonged to the same business.
+            At Relu Consultancy, I worked on lead routing and data collection. A lot of my time went into the details that make automation reliable. If a job stops halfway through, can it pick up where it left off? What happens when the same lead arrives twice?
           </p>
           <p>
-            Away from my desk, I like heading for the hills with friends. Sometimes I take a camera along.
+            Lately, I’ve been building VYRN, a fitness coach for the days when yesterday’s training plan doesn’t match how I feel today.
           </p>
-          <Soundtrack />
+          <p>On weekends, you’ll often find me in the hills with friends, sometimes with a camera.</p>
         </div>
-        <div className="memories">
-          <Image src="/about/mountain-memory.jpg" alt="Two friends looking out over the hills"
-            width={1430} height={2284} sizes="(max-width: 760px) 47vw, (max-width: 1360px) 23vw, 310px" />
-          <Image src="/about/friends-memory.png" alt="Mohit with friends outdoors"
-            width={610} height={500} sizes="(max-width: 760px) 48vw, (max-width: 1360px) 24vw, 320px" />
-        </div>
+        <PhotoStack />
       </div>
     </section>
   );

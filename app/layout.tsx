@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./styles/intro.css";
+import "./styles/record.css";
 import "./styles/work.css";
 import "./styles/personal.css";
 import "./styles/contact.css";

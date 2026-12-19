@@ -34,6 +34,7 @@ export default function Playlist({ videos }: { videos: Video[] }) {
         {videos.map((video, index) => (
           <li key={video.videoId}>
             <button type="button" onClick={() => setSelected(index)} aria-pressed={current.videoId === video.videoId}>
+              <span className="clip-number" aria-hidden="true">0{index + 1}</span>
               <span>
                 <small className="eyebrow">
                   {Number.isFinite(Date.parse(video.publishedAt)) && month.format(new Date(video.publishedAt))}

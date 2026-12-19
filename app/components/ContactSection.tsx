@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, Copy, Check } from "lucide-react";
 import { email, github, linkedIn, youtube } from "../links";
 
+import LocalTime from "./LocalTime";
+
 const social = [["GitHub", github], ["LinkedIn", linkedIn], ["YouTube", youtube]];
 
 function draftEmail(event: FormEvent<HTMLFormElement>) {
@@ -12,7 +14,7 @@ function draftEmail(event: FormEvent<HTMLFormElement>) {
   const name = String(data.get("name")).trim();
   const reply = String(data.get("email")).trim();
   const note = String(data.get("project")).trim();
-  const subject = name ? `Project note from ${name}` : "Project enquiry";
+  const subject = name ? `Message from ${name}` : "Portfolio enquiry";
   const body = [note, name, reply && `Reply to ${reply}`].filter(Boolean).join("\n\n");
   window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
@@ -38,8 +40,9 @@ export default function ContactSection() {
     <section id="contact" className="section contact" aria-labelledby="contact-heading">
       <div className="wrap contact-inner">
         <div>
-          <h2 id="contact-heading">Get in <em>touch</em></h2>
-          <p>For roles, project ideas or questions about my work, email me directly.</p>
+          <p className="eyebrow">04 / Contact</p>
+          <h2 id="contact-heading">Let’s <em>talk.</em></h2>
+          <p>Hiring for an AI or backend role? Have a workflow you’d like to automate? I’d love to hear about it.</p>
           <div className="address">
             <a href={`mailto:${email}`}>{email}</a>
             <button type="button" className="copy" onClick={copy} aria-label="Copy email address">
@@ -54,11 +57,12 @@ export default function ContactSection() {
               </a>
             ))}
           </div>
+          <LocalTime />
         </div>
-        <form onSubmit={draftEmail} action={`mailto:${email}`} method="post" encType="text/plain" aria-label="Draft a project enquiry">
+        <form onSubmit={draftEmail} action={`mailto:${email}`} method="post" encType="text/plain" aria-label="Draft a message">
           <label>Your name<input name="name" autoComplete="name" maxLength={100} /></label>
           <label>Email (optional)<input type="email" name="email" autoComplete="email" maxLength={254} /></label>
-          <label>Project note<textarea required name="project" rows={3} maxLength={1500} /></label>
+          <label>Your message<textarea placeholder="Tell me a little about the role or project…" required name="project" rows={3} maxLength={1500} /></label>
           <button className="button" type="submit">Draft email <ArrowUpRight size={18} aria-hidden="true" /></button>
           <small>Opens your mail app. You decide when to send.</small>
         </form>

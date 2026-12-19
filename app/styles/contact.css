@@ -54,3 +54,16 @@ footer .wrap {
   .social { gap: .25rem 1rem; }
   .address { gap: .6rem; }
 }
+.contact { background: radial-gradient(ellipse at 5% 106%, #2a5541 0%, transparent 61%), var(--forest); }
+.contact .eyebrow { color: var(--brass); }
+.contact h2 { font-size: clamp(3rem, 6vw, 5.8rem); }
+.contact h2 em { color: var(--brass); }
+.local-time { display: flex; gap: .6rem; align-items: center; margin-top: 1.4rem; color: #d6e0d7; font-size: .97rem; }
+.local-time span { border-left: 1px solid #ffffff4a; padding-left: .75rem; margin-left: .15rem; font: .86rem var(--mono); }
+.contact textarea::placeholder { color: #becac4; }
+.contact form .button { border-radius: 2rem; background: var(--brass); }
+.contact form .button:hover { background: var(--paper); }
+@media (prefers-reduced-motion: no-preference) {
+  .contact :is(input,textarea) { transition: border-color .25s, background-color .25s; }
+  .contact :is(input,textarea):focus { border-color: var(--brass); background: #ffffff0b; }
+}

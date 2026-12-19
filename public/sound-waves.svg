@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" fill="none" stroke-width="1">
+  <defs>
+    <linearGradient id="ribbon">
+      <stop stop-color="#90ceb1" stop-opacity=".75"/>
+      <stop offset=".28" stop-color="#90ceb1" stop-opacity="0"/>
+      <stop offset=".43" stop-color="#90ceb1" stop-opacity="0"/>
+      <stop offset=".71" stop-color="#d6cb80" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#dbb97b"/>
+    </linearGradient>
+    <path id="wave" d="M-30 580C330 914 616 380 892 516S1301 699 1443 398S1754 151 1900 186" stroke="url(#ribbon)"/>
+    <g id="four">
+      <use href="#wave"/>
+      <use href="#wave" transform="translate(-4 7) skewY(.06)"/>
+      <use href="#wave" transform="translate(-8 14) skewY(.12)"/>
+      <use href="#wave" transform="translate(-12 21) skewY(.18)"/>
+    </g>
+    <g id="fan">
+      <use href="#four"/>
+      <use href="#four" transform="translate(-16 28) skewY(.24)"/>
+      <use href="#four" transform="translate(-32 56) skewY(.48)"/>
+      <use href="#four" transform="translate(-48 84) skewY(.72)"/>
+    </g>
+  </defs>
+  <use href="#fan" transform="translate(15 -30)"/>
+  <use href="#fan" transform="translate(-49 82) skewY(.96)" opacity=".7"/>
+  <use href="#fan" transform="translate(-113 193) skewY(1.92)" opacity=".4"/>
+</svg>

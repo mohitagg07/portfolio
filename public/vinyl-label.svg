@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 384 384">
+  <defs>
+    <linearGradient id="orange" x2="0" y2="1"><stop stop-color="#ffce79"/><stop offset=".57" stop-color="#f7804a"/><stop offset="1" stop-color="#cd4c31"/></linearGradient>
+    <clipPath id="land"><circle cx="192" cy="192" r="134"/></clipPath>
+    <path id="title" d="M35 199a157 157 0 1 1 314 0"/>
+    <path id="artist" d="M18 192a174 174 0 0 0 348 0"/>
+  </defs>
+  <circle cx="192" cy="192" r="192" fill="url(#orange)"/>
+  <g fill="#251e17" font-family="Arial,sans-serif" font-size="29" font-weight="bold" text-anchor="middle" letter-spacing="5">
+    <text><textPath href="#title" startOffset="50%">BLINDING LIGHTS</textPath></text>
+    <text><textPath href="#artist" startOffset="50%">THE WEEKND</textPath></text>
+  </g>
+  <g clip-path="url(#land)">
+    <circle cx="192" cy="166" r="83" fill="#ffe4a2"/>
+    <path fill="#cc522a" d="M45 148l38 19 26-22 28 35 19-6 22 26 44-45 23 13 24-32 24 21 50-12v151H32z"/>
+    <path fill="#492618" d="M40 182l39-18 11 18 23-13 38 33 30-14 30 32 35-28 40 13 35-30 21 10v147H40z"/>
+    <path fill="#172622" d="M32 216l34-23 40 29 22-9 44 19 66-8 29-19 12 4 49-34 40 2v157H33z"/>
+    <path fill="#ef8744" d="M98 237h181l-69 4 32 3-102 3 43-5zM161 254h53l-10 4 12 2-58 1zM178 268h35l-20 4z"/>
+  </g>
+  <g stroke="#422d21" fill="none"><circle cx="192" cy="192" r="186" stroke-width="2.8"/><circle cx="192" cy="192" r="136" stroke-width="3.5"/></g>
+  <circle cx="192" cy="192" r="19" fill="#261d12" stroke="#f9bc70" stroke-width="4"/>
+  <circle cx="192" cy="192" r="10" fill="#080e0e"/>
+  <g fill="#271d11"><circle cx="29" cy="193" r="7"/><circle cx="355" cy="193" r="7"/></g>
+</svg>

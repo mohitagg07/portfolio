@@ -13,6 +13,7 @@ export default function Header() {
             </g>
             <circle cx="77" cy="38" r="3" fill="var(--brass)" />
           </svg>
+          <span>Mohit Aggarwal</span>
         </a>
         <nav aria-label="Main">
           <a href="#work">Work</a>

@@ -2,6 +2,9 @@ import Image from "next/image";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { github } from "../links";
 
+import ProjectPreview from "./ProjectPreview";
+import PipelineDemo from "./PipelineDemo";
+
 const projects = [
   {
     name: "VYRN",
@@ -18,7 +21,7 @@ const projects = [
     area: "Guided reflection · Web app",
     cover: "/projects/mindcare-room-hero.webp",
     alt: "MindCare’s check-in and conversation options",
-    summary: "A private space for guided check-ins and conversations. People decide which details the app can remember next time.",
+    summary: "A guided check-in and a place to talk things through. I built memory into the chat so people can choose what carries over to their next visit.",
     stack: "React, FastAPI, Supabase",
     repo: "Mindcare",
     demo: "https://mindcare-opal.vercel.app/",
@@ -40,7 +43,7 @@ const projects = [
     area: "Creative studio · Website",
     cover: "/projects/project-1.png",
     alt: "The burgundy and gold Innovix Studio homepage",
-    summary: "A website for a creative studio in Jammu. I organised its services and portfolio around the questions a client asks before starting a project.",
+    summary: "For a creative studio in Jammu, I put the portfolio, services and enquiry form in the order a new client would need them.",
     stack: "Next.js, TypeScript, CSS",
     repo: "innovix-studio",
     demo: "https://innovix-branding-studio.vercel.app/",
@@ -66,31 +69,14 @@ function ClauseExamples() {
   );
 }
 
-function DataPipeline() {
-  return (
-    <details className="pipeline">
-      <summary>
-        <span className="eyebrow">Automation</span>
-        <span>Business directory pipeline</span>
-        <Plus aria-hidden="true" />
-      </summary>
-      <div>
-        <p>I built this pipeline to replace copying business listings into spreadsheets by hand.</p>
-        <ol>
-          <li><strong>Collect.</strong> A Python worker uses Playwright to read paginated listings. The queue retries interrupted pages without restarting the entire job.</li>
-          <li><strong>Clean.</strong> I standardise phone numbers, domains and addresses before comparing records for duplicates. Pydantic validates each entry.</li>
-          <li><strong>Sync.</strong> FastAPI sends the cleaned records to spreadsheets and CRM tools through webhooks.</li>
-        </ol>
-      </div>
-    </details>
-  );
-}
-
 export default function Projects() {
   return (
     <section id="work" className="wrap section" aria-labelledby="work-heading">
       <div className="section-heading">
-        <h2 id="work-heading">Selected <em>work</em></h2>
+        <div>
+          <p className="eyebrow">01 / Portfolio</p>
+          <h2 id="work-heading">Selected <em>work</em></h2>
+        </div>
         <a className="text-link" href={github + "?tab=repositories"} target="_blank" rel="noopener noreferrer">
           All repositories <ArrowUpRight size={17} aria-hidden="true" />
         </a>
@@ -100,13 +86,10 @@ export default function Projects() {
           const source = github + "/" + repo;
           return (
             <article className="project" key={repo} aria-labelledby={repo}>
-              <a className="project-cover" href={demo || source} target="_blank" rel="noopener noreferrer"
-                aria-label={`Open ${name} ${demo ? "demo" : "on GitHub"}`}>
-                <span>
-                  <Image src={cover} alt={alt} fill
-                    sizes="(max-width: 760px) 76vw, (max-width: 1360px) 36vw, 490px" />
-                </span>
-              </a>
+              <ProjectPreview name={name} cover={cover} alt={alt}>
+                <Image src={cover} alt={alt} fill
+                  sizes="(max-width: 760px) 76vw, (max-width: 1360px) 36vw, 490px" />
+              </ProjectPreview>
               <p className="eyebrow">{area}</p>
               <h3 id={repo}>{name}</h3>
               <p>{summary}</p>
@@ -132,7 +115,7 @@ export default function Projects() {
           );
         })}
       </div>
-      <DataPipeline />
+      <PipelineDemo />
     </section>
   );
 }
